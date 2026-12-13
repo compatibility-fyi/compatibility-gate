@@ -27,6 +27,24 @@ describe("resolveSelector", () => {
     ).resolves.toEqual(["18.4", "17.10"]);
   });
 
+  it("keeps literal brackets in separate file glob alternatives", async () => {
+    const reader = new MemoryRepository({
+      head: {
+        "node[1].yaml": cluster("17.10"),
+        "other[1].yaml": cluster("18.4"),
+        "node.yaml": cluster("16.7"),
+      },
+    });
+
+    await expect(
+      resolveSelector(reader, "head", {
+        files: ["{node[*,other*]}.yaml"],
+        value: "spec.imageName",
+        extract: ":(.*)$",
+      }),
+    ).resolves.toEqual(["17.10", "18.4"]);
+  });
+
   it("deduplicates identical selected versions", async () => {
     const reader = new MemoryRepository({
       head: {

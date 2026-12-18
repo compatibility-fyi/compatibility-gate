@@ -45,6 +45,23 @@ describe("resolveSelector", () => {
     ).resolves.toEqual(["17.10", "18.4"]);
   });
 
+  it("matches a literal caret in a file glob character class", async () => {
+    const reader = new MemoryRepository({
+      head: {
+        "node^.yaml": cluster("18.4"),
+        "nodeb.yaml": cluster("17.10"),
+      },
+    });
+
+    await expect(
+      resolveSelector(reader, "head", {
+        files: ["node*[\\^].yaml"],
+        value: "spec.imageName",
+        extract: ":(.*)$",
+      }),
+    ).resolves.toEqual(["18.4"]);
+  });
+
   it("deduplicates identical selected versions", async () => {
     const reader = new MemoryRepository({
       head: {

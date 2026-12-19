@@ -1,5 +1,16 @@
 # compatibility.fyi Renovate Gate
 
+> [!WARNING]
+> **Maintenance mode — maintainers needed**
+>
+> Compatibility data may be out of date. Without new maintainers, the website and public API
+> will shut down when the compatibility.fyi domain expires.
+> The gate depends on this API. With the default blocking policy, an outage can prevent Renovate
+> from opening pull requests.
+>
+> [Volunteer on GitHub](https://github.com/compatibility-fyi/compatibility.fyi/issues/new?title=Volunteer%20to%20maintain%20compatibility.fyi&body=I%20can%20help%20with%20)
+> and tell us whether you can help review the data, run the site and API, or maintain the Renovate gate.
+
 [![CI](https://github.com/compatibility-fyi/compatibility-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/compatibility-fyi/compatibility-gate/actions/workflows/ci.yml)
 
 Prevent Renovate from opening dependency pull requests or merge requests until the proposed

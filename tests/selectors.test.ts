@@ -62,6 +62,26 @@ describe("resolveSelector", () => {
     ).resolves.toEqual(["18.4"]);
   });
 
+  it.each(["?()", "*()"])(
+    "treats the empty glob group %s as a literal directory",
+    async (name) => {
+      const reader = new MemoryRepository({
+        head: {
+          [name + "/cluster.yaml"]: cluster("18.4"),
+          "x()/cluster.yaml": cluster("17.10"),
+        },
+      });
+
+      await expect(
+        resolveSelector(reader, "head", {
+          files: [name + "/cluster.yaml"],
+          value: "spec.imageName",
+          extract: ":(.*)$",
+        }),
+      ).resolves.toEqual(["18.4"]);
+    },
+  );
+
   it("deduplicates identical selected versions", async () => {
     const reader = new MemoryRepository({
       head: {
